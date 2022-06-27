@@ -18,7 +18,7 @@
 
 cd `dirname ${BASH_SOURCE[0]}`
 
-for OS in linux darwin; do
+for OS in linux darwin_x86_64 darwin_arm64; do
     GENDIR=gen-${OS}
 
     rm -rf ${GENDIR} tmp
@@ -28,8 +28,10 @@ for OS in linux darwin; do
 
     if [ "$OS" == "linux" ]; then
         CONFIG="linux-x86_64-clang"
-    elif [ "$OS" == "darwin" ]; then
+    elif [ "$OS" == "darwin_x86_64" ]; then
         CONFIG="darwin64-x86_64-cc"
+    elif [ "$OS" == "darwin_arm64" ]; then
+        CONFIG="darwin64-arm64-cc"
     else
         echo "Unknown OS"
         exit 1
