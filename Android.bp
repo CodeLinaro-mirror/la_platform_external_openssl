@@ -4,7 +4,8 @@ package {
 
 build = [
     "Android-linux.gen.bp",
-    "Android-darwin.gen.bp",
+    "Android-darwin_arm64.gen.bp",
+    "Android-darwin_x86_64.gen.bp",
 ]
 
 cc_defaults {
@@ -39,8 +40,11 @@ cc_defaults {
         linux: {
             export_include_dirs: ["android/gen-linux/include"],
         },
-        darwin: {
-            export_include_dirs: ["android/gen-darwin/include"],
+        darwin_arm64: {
+            export_include_dirs: ["android/gen-darwin_arm64/include"],
+        },
+        darwin_x86_64: {
+            export_include_dirs: ["android/gen-darwin_x86_64/include"],
         },
     },
 }
@@ -50,7 +54,8 @@ cc_library {
     defaults: [
         "libopenssl_defaults",
         "openssl_ssl_linux_defaults",
-        "openssl_ssl_darwin_defaults",
+        "openssl_ssl_darwin_arm64_defaults",
+        "openssl_ssl_darwin_x86_64_defaults",
     ],
     static_libs: ["libopenssl_crypto"],
 }
@@ -60,7 +65,8 @@ cc_library {
     defaults: [
         "libopenssl_defaults",
         "openssl_crypto_linux_defaults",
-        "openssl_crypto_darwin_defaults",
+        "openssl_crypto_darwin_arm64_defaults",
+        "openssl_crypto_darwin_x86_64_defaults",
     ],
 }
 
@@ -69,7 +75,8 @@ cc_library_host_static {
     defaults: [
         "libopenssl_defaults",
         "openssl_apps_linux_defaults",
-        "openssl_apps_darwin_defaults",
+        "openssl_apps_darwin_arm64_defaults",
+        "openssl_apps_darwin_x86_64_defaults",
     ],
 }
 
@@ -78,7 +85,8 @@ cc_binary_host {
     defaults: [
         "libopenssl_defaults",
         "openssl_app_linux_defaults",
-        "openssl_app_darwin_defaults",
+        "openssl_app_darwin_arm64_defaults",
+        "openssl_app_darwin_x86_64_defaults",
     ],
     local_include_dirs: [
         "apps",
@@ -92,8 +100,11 @@ cc_binary_host {
         linux: {
             local_include_dirs: ["android/gen-linux/apps"],
         },
-        darwin: {
-            local_include_dirs: ["android/gen-darwin/apps"],
+        darwin_arm64: {
+            local_include_dirs: ["android/gen-darwin_arm64/apps"],
+        },
+        darwin_x86_64: {
+            local_include_dirs: ["android/gen-darwin_x86_64/apps"],
         },
     },
 }
