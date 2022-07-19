@@ -3,7 +3,8 @@ package {
 }
 
 build = [
-    "Android-linux.gen.bp",
+    "Android-linux_arm64.gen.bp",
+    "Android-linux_x86_64.gen.bp",
     "Android-darwin_arm64.gen.bp",
     "Android-darwin_x86_64.gen.bp",
 ]
@@ -53,7 +54,8 @@ cc_library {
     name: "libopenssl_ssl",
     defaults: [
         "libopenssl_defaults",
-        "openssl_ssl_linux_defaults",
+        "openssl_ssl_linux_arm64_defaults",
+        "openssl_ssl_linux_x86_64_defaults",
         "openssl_ssl_darwin_arm64_defaults",
         "openssl_ssl_darwin_x86_64_defaults",
     ],
@@ -64,7 +66,8 @@ cc_library {
     name: "libopenssl_crypto",
     defaults: [
         "libopenssl_defaults",
-        "openssl_crypto_linux_defaults",
+        "openssl_crypto_linux_arm64_defaults",
+        "openssl_crypto_linux_x86_64_defaults",
         "openssl_crypto_darwin_arm64_defaults",
         "openssl_crypto_darwin_x86_64_defaults",
     ],
@@ -74,7 +77,8 @@ cc_library_host_static {
     name: "libopenssl_apps",
     defaults: [
         "libopenssl_defaults",
-        "openssl_apps_linux_defaults",
+        "openssl_apps_linux_arm64_defaults",
+        "openssl_apps_linux_x86_64_defaults",
         "openssl_apps_darwin_arm64_defaults",
         "openssl_apps_darwin_x86_64_defaults",
     ],
@@ -84,7 +88,8 @@ cc_binary_host {
     name: "openssl",
     defaults: [
         "libopenssl_defaults",
-        "openssl_app_linux_defaults",
+        "openssl_app_linux_arm64_defaults",
+        "openssl_app_linux_x86_64_defaults",
         "openssl_app_darwin_arm64_defaults",
         "openssl_app_darwin_x86_64_defaults",
     ],
