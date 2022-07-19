@@ -18,7 +18,7 @@
 
 cd `dirname ${BASH_SOURCE[0]}`
 
-for OS in linux_x86_64 linux_arm64 darwin_x86_64 darwin_arm64; do
+for OS in linux darwin_x86_64 darwin_arm64; do
     GENDIR=gen-${OS}
 
     rm -rf ${GENDIR} tmp
@@ -26,10 +26,8 @@ for OS in linux_x86_64 linux_arm64 darwin_x86_64 darwin_arm64; do
     mkdir tmp
     cd tmp
 
-    if [ "$OS" == "linux_x86_64" ]; then
+    if [ "$OS" == "linux" ]; then
         CONFIG="linux-x86_64-clang"
-    elif [ "$OS" == "linux_arm64" ]; then
-        CONFIG="linux-aarch64-clang"
     elif [ "$OS" == "darwin_x86_64" ]; then
         CONFIG="darwin64-x86_64-cc"
     elif [ "$OS" == "darwin_arm64" ]; then
