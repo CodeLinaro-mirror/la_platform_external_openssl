@@ -10,7 +10,7 @@ build = [
 ]
 
 cc_defaults {
-    name: "libopenssl_defaults",
+    name: "external_openssl_defaults",
 
     host_supported: true,
     device_supported: false,
@@ -56,7 +56,7 @@ cc_defaults {
 cc_library {
     name: "libopenssl_ssl",
     defaults: [
-        "libopenssl_defaults",
+        "external_openssl_defaults",
         "openssl_ssl_linux_arm64_defaults",
         "openssl_ssl_linux_x86_64_defaults",
         "openssl_ssl_darwin_arm64_defaults",
@@ -68,7 +68,7 @@ cc_library {
 cc_library {
     name: "libopenssl_crypto",
     defaults: [
-        "libopenssl_defaults",
+        "external_openssl_defaults",
         "openssl_crypto_linux_arm64_defaults",
         "openssl_crypto_linux_x86_64_defaults",
         "openssl_crypto_darwin_arm64_defaults",
@@ -79,7 +79,7 @@ cc_library {
 cc_library_host_static {
     name: "libopenssl_apps",
     defaults: [
-        "libopenssl_defaults",
+        "external_openssl_defaults",
         "openssl_apps_linux_arm64_defaults",
         "openssl_apps_linux_x86_64_defaults",
         "openssl_apps_darwin_arm64_defaults",
@@ -90,7 +90,7 @@ cc_library_host_static {
 cc_binary_host {
     name: "openssl",
     defaults: [
-        "libopenssl_defaults",
+        "external_openssl_defaults",
         "openssl_app_linux_arm64_defaults",
         "openssl_app_linux_x86_64_defaults",
         "openssl_app_darwin_arm64_defaults",
